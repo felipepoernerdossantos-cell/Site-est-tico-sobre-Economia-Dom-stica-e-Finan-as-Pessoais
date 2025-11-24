@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economia Doméstica e Finanças Pessoais</title>
+
+    <!-- CSS INTEGRADO -->
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background: #003366;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 10px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .secao {
+            padding: 30px;
+            background: white;
+            margin: 20px;
+            border-radius: 8px;
+        }
+
+        .grafico {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+            height: 200px;
+        }
+
+        .barra {
+            width: 80px;
+            background: #4C9AFF;
+            color: white;
+            text-align: center;
+            padding-top: 5px;
+            border-radius: 5px 5px 0 0;
+        }
+
+        footer {
+            background: #003366;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Economia Doméstica e Finanças Pessoais</h1>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#simulador">Simulador</a>
+            <a href="#dicas">Dicas</a>
+            <a href="#infograficos">Infográficos</a>
+            <a href="#glossario">Glossário</a>
+        </nav>
+    </header>
+
+    <!-- Página Inicial -->
+    <section id="inicio" class="secao">
+        <h2>Bem-vindo!</h2>
+        <p>
+            Este site foi criado para ajudar você a entender melhor como organizar
+            suas finanças pessoais, aprender sobre consumo consciente e analisar
+            como fatores sociais e geográficos influenciam a economia doméstica.
+        </p>
+    </section>
+
+    <!-- Simulador -->
+    <section id="simulador" class="secao">
+        <h2>Simulador de Orçamento Mensal</h2>
+
+        <form id="form-simulador">
+            <label>Receita Mensal (R$):</label>
+            <input type="number" id="receita" required>
+
+            <label>Despesas Totais (R$):</label>
+            <input type="number" id="despesas" required>
+
+            <button type="button" onclick="calcularOrcamento()">Calcular</button>
+        </form>
+
+        <div id="resultado"></div>
+    </section>
+
+    <!-- Dicas -->
+    <section id="dicas" class="secao">
+        <h2>Dicas de Consumo Consciente</h2>
+        <ul>
+            <li>🛒 Planeje suas compras antes de ir ao mercado.</li>
+            <li>💳 Evite compras por impulso — espere 24h antes de decidir.</li>
+            <li>♻️ Prefira produtos reutilizáveis e duráveis.</li>
+            <li>🚶‍♀️ Avalie como o espaço urbano influencia seu consumo (transporte, distância etc.).</li>
+            <li>📊 Compare preços utilizando aplicativos ou panfletos locais.</li>
+        </ul>
+    </section>
+
+    <!-- Infográficos -->
+    <section id="infograficos" class="secao">
+        <h2>Infográficos Econômicos</h2>
+        <p>Gráfico simples representando distribuição média de despesas:</p>
+
+        <div class="grafico">
+            <div class="barra" style="height: 70%;">Moradia</div>
+            <div class="barra" style="height: 40%;">Alimentação</div>
+            <div class="barra" style="height: 30%;">Transporte</div>
+            <div class="barra" style="height: 20%;">Educação</div>
+            <div class="barra" style="height: 10%;">Lazer</div>
+        </div>
+    </section>
+
+    <!-- Glossário -->
+    <section id="glossario" class="secao">
+        <h2>Glossário Financeiro</h2>
+
+        <dl>
+            <dt>Orçamento</dt><dd>Planejamento de gastos e receitas.</dd>
+            <dt>Receita</dt><dd>Todo dinheiro que você recebe.</dd>
+            <dt>Despesa</dt><dd>Gastos com produtos ou serviços.</dd>
+            <dt>Poupança</dt><dd>Dinheiro guardado para emergências ou objetivos.</dd>
+            <dt>Investimento</dt><dd>Aplicação financeira que gera rendimento.</dd>
+            <dt>Juros</dt><dd>Valor pago pelo uso de dinheiro emprestado.</dd>
+            <dt>Débito</dt><dd>Pagamento feito diretamente da conta bancária.</dd>
+            <dt>Crédito</dt><dd>Compra realizada para pagar no futuro.</dd>
+            <dt>Inflação</dt><dd>Aumento geral dos preços ao longo do tempo.</dd>
+            <dt>Renda</dt><dd>Valor total recebido pelo trabalho ou outras fontes.</dd>
+        </dl>
+    </section>
+
+    <footer>
+        <p>Projeto Interdisciplinar – 2025</p>
+    </footer>
+
+
+    <!-- JS INTEGRADO -->
+    <script>
+        function calcularOrcamento() {
+            const receita = Number(document.getElementById("receita").value);
+            const despesas = Number(document.getElementById("despesas").value);
+            const resultado = document.getElementById("resultado");
+
+            if (!receita || !despesas) {
+                resultado.innerHTML = "<p style='color:red'>Preencha todos os campos!</p>";
+                return;
+            }
+
+            const saldo = receita - despesas;
+            const porcentagem = ((saldo / receita) * 100).toFixed(2);
+
+            let mensagem = "";
+
+            if (saldo > 0) {
+                mensagem = `<p>✅ Você fechou o mês com saldo positivo de <strong>R$ ${saldo}</strong> (${porcentagem}%).</p>`;
+            } else if (saldo === 0) {
+                mensagem = "<p>⚠️ Seu saldo ficou zerado. Cuidado para não entrar no negativo.</p>";
+            } else {
+                mensagem = `<p>❌ Você gastou mais do que ganha! Saldo negativo de <strong>R$ ${saldo}</strong>.</p>`;
+            }
+
+            resultado.innerHTML = mensagem;
+        }
+    </script>
+
+</body>
+</html>
